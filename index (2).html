@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAP Growth Results and Growth Plan, Fall 2026</title>
+<style>
+:root{--navy:#14284b;--gold:#c9962b;--ink:#191919;--ink2:#555;--line:#e3e3e3;--soft:#f6f3ec;--blue:#257de0;--orange:#f47230;--surface:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--surface);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:44px 24px 36px}
+header .in,main{max-width:1000px;margin:0 auto}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:34px;line-height:1.15;margin:8px 0 10px}
+header p{max-width:720px;color:#dfe5f0;margin:0}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .in{max-width:1000px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap;padding:8px 24px}
+nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px}
+nav a:hover{background:var(--soft)}
+main{padding:8px 24px 60px}
+section{padding-top:34px}
+h2{font-size:24px;color:var(--navy);margin:0 0 6px;border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:4px}
+h3{font-size:17px;margin:18px 0 6px;color:var(--navy)}
+.lead{color:var(--ink2);margin:6px 0 16px;max-width:780px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+.tile .big{font-size:34px;font-weight:800;color:var(--navy);line-height:1}
+.tile .lab{font-weight:700;margin-top:8px}
+.tile .sub{color:var(--ink2);font-size:13px;margin-top:4px}
+figure{margin:18px 0 8px;border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;break-inside:avoid}
+figcaption b{display:block;font-size:16px}
+figcaption span{color:var(--ink2);font-size:13px}
+.legend{display:flex;gap:16px;font-size:13px;margin:10px 0 2px;color:var(--ink)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.sw.hatch{background:repeating-linear-gradient(45deg,var(--orange) 0 3px,#f9b896 3px 5px)}
+svg.chart{width:100%;height:auto;display:block;font-family:inherit}
+.grid{stroke:#ececec;stroke-width:1}.grid.zero{stroke:#9a9a9a}
+.ref{stroke:#555;stroke-width:1.2;stroke-dasharray:5 4}
+.reflab{font-size:11px;fill:#555}
+.tick{font-size:11px;fill:#666}.xlab{font-size:12px;fill:#333;font-weight:600}
+.val{font-size:10.5px;fill:#333}.na{font-size:10px;fill:#888}
+path:hover{opacity:.8}
+.fnote{font-size:12px;color:var(--ink2);margin:4px 0 0}
+.find{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:14px 16px;background:#fff;break-inside:avoid}
+.card .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.card h4{margin:2px 0 6px;font-size:16px;color:var(--navy)}
+.card p{margin:0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:12px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px;font-weight:600;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+tbody tr:nth-child(even) td{background:#fafafa}
+td.muted{color:#888;font-style:italic}
+.goal td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--navy);margin-left:4px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.step{border:1px solid var(--line);border-radius:8px;padding:12px 14px;break-inside:avoid}
+.step b{color:var(--navy)}.step .when{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.step.done{background:var(--soft)}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.use{border-top:4px solid var(--navy);background:var(--soft);border-radius:6px;padding:12px 14px;font-size:14px;break-inside:avoid}
+.use b{display:block;color:var(--navy);margin-bottom:4px}
+.note{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:14px;break-inside:avoid}
+.note li{margin:3px 0}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px;padding:16px 24px;text-align:center}
+.printbtn{float:right;background:var(--gold);color:var(--navy);border:0;font-weight:700;padding:8px 14px;border-radius:6px;cursor:pointer}
+@media screen and (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.find,.steps,.uses{grid-template-columns:1fr}h1{font-size:27px}table{font-size:12px}}
+@media print{
+ @page{size:letter;margin:.55in}
+ nav,.printbtn,footer{display:none}
+ header{padding:20px 18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ th,.tile,.use,.step.done,.note,.card,tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{padding:0 4px}
+ section{padding-top:18px}
+ .pb{break-before:page}
+ h2,h3{break-after:avoid}
+ tr{break-inside:avoid}
+ body{font-size:12px}
+ .tiles{gap:8px}.tile{padding:10px}.tile .big{font-size:26px}
+ figure{padding:10px 12px 6px;margin:10px 0}
+ .card p,.use{font-size:12.5px}.find{gap:10px}
+ table{font-size:11.5px} td{padding:5px 6px} th{padding:6px}
+ .data td{padding:3px 6px} .data{font-size:11px}
+ h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <button class="printbtn" onclick="window.print()">Print or save as PDF</button>
+ <div class="eyebrow">Woodbridge Islamic School &middot; Kindergarten to Grade 8</div>
+ <h1>MAP Growth Results, Fall 2026, and Our Growth Plan</h1>
+ <p>What the Fall 2026 NWEA MAP Growth tests in reading and math tell us, school-wide and by grade, and the goals and actions we have set in response. This page shows class and school totals only; it names no students.</p>
+</div></header>
+<nav><div class="in">
+ <a href="#glance">At a glance</a><a href="#grades">By grade</a><a href="#findings">What we found</a><a href="#goals">Goals</a><a href="#actions">Actions</a><a href="#timeline">Timeline</a><a href="#table">Data table</a>
+</div></nav>
+<main>
+
+<section id="glance">
+ <h2>At a glance</h2>
+ <p class="lead">134 students in Kindergarten to Grade 8 took MAP Growth in Fall 2026. Percentiles compare each student with students in the same grade nationwide; the 50th percentile is the national average.</p>
+ <div class="tiles">
+  <div class="tile"><div class="big">75%</div><div class="lab">Math at or above the national average</div><div class="sub">100 of 133 students. School median: 72nd percentile.</div></div>
+  <div class="tile"><div class="big">67%</div><div class="lab">Reading at or above the national average</div><div class="sub">78 of 117 students. School median: 63rd percentile.</div></div>
+  <div class="tile"><div class="big">95%</div><div class="lab">Math at or above the 25th percentile</div><div class="sub">126 of 133 students. Only 7 are below the 25th percentile.</div></div>
+  <div class="tile"><div class="big">90%</div><div class="lab">Reading at or above the 25th percentile</div><div class="sub">105 of 117 students.</div></div>
+ </div>
+ <div class="note" style="margin-top:14px"><b>Please note:</b> Grade 5 had technical difficulties during the fall test, so its scores may not be accurate. All grades will retest in January 2027.</div>
+</section>
+
+<section id="grades">
+ <h2>Results by grade</h2>
+ <p class="lead">The full numbers are in the <a href="#table">data table</a>.</p>
+ <figure><figcaption><b>Middle (median) percentile by grade</b><span>Fall 2026. Half of each class scored above this point. The dashed line is the national average.</span></figcaption><div class="legend"><span><i class="sw" style="background:#257de0"></i>Math</span><span><i class="sw hatch"></i>Reading</span></div><svg viewBox="0 0 760 300" role="img" aria-label="Middle (median) percentile by grade" class="chart"><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f47230"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="2.2" stroke-opacity=".55"/></pattern></defs><line x1="46" x2="744" y1="254.0" y2="254.0" class="grid zero"/><text x="38" y="258.0" class="tick" text-anchor="end">0</text><line x1="46" x2="744" y1="196.5" y2="196.5" class="grid"/><text x="38" y="200.5" class="tick" text-anchor="end">25</text><line x1="46" x2="744" y1="139.0" y2="139.0" class="grid"/><text x="38" y="143.0" class="tick" text-anchor="end">50</text><line x1="46" x2="744" y1="81.5" y2="81.5" class="grid"/><text x="38" y="85.5" class="tick" text-anchor="end">75</text><line x1="46" x2="744" y1="24.0" y2="24.0" class="grid"/><text x="38" y="28.0" class="tick" text-anchor="end">100</text><line x1="46" x2="744" y1="139.0" y2="139.0" class="ref"/><path d="M61.8,254.0 V67.1 Q61.8,63.1 65.8,63.1 H79.8 Q83.8,63.1 83.8,67.1 V254.0 Z" fill="#257de0"><title>Kindergarten Math: 83</title></path><text x="72.8" y="58.1" class="val" text-anchor="middle">83</text><path d="M85.8,254.0 V147.6 Q85.8,143.6 89.8,143.6 H103.8 Q107.8,143.6 107.8,147.6 V254.0 Z" fill="url(#hatch)"><title>Kindergarten Reading: 48</title></path><text x="96.8" y="138.6" class="val" text-anchor="middle">48</text><text x="84.8" y="274.0" class="xlab" text-anchor="middle">K</text><path d="M139.3,254.0 V83.2 Q139.3,79.2 143.3,79.2 H157.3 Q161.3,79.2 161.3,83.2 V254.0 Z" fill="#257de0"><title>Grade 1 Math: 76</title></path><text x="150.3" y="74.2" class="val" text-anchor="middle">76</text><path d="M163.3,254.0 V76.3 Q163.3,72.3 167.3,72.3 H181.3 Q185.3,72.3 185.3,76.3 V254.0 Z" fill="url(#hatch)"><title>Grade 1 Reading: 79</title></path><text x="174.3" y="67.3" class="val" text-anchor="middle">79</text><text x="162.3" y="274.0" class="xlab" text-anchor="middle">Gr 1</text><path d="M216.9,254.0 V57.9 Q216.9,53.9 220.9,53.9 H234.9 Q238.9,53.9 238.9,57.9 V254.0 Z" fill="#257de0"><title>Grade 2 Math: 87</title></path><text x="227.9" y="48.9" class="val" text-anchor="middle">87</text><path d="M240.9,254.0 V64.8 Q240.9,60.8 244.9,60.8 H258.9 Q262.9,60.8 262.9,64.8 V254.0 Z" fill="url(#hatch)"><title>Grade 2 Reading: 84</title></path><text x="251.9" y="55.8" class="val" text-anchor="middle">84</text><text x="239.9" y="274.0" class="xlab" text-anchor="middle">Gr 2</text><path d="M294.4,254.0 V120.0 Q294.4,116.0 298.4,116.0 H312.4 Q316.4,116.0 316.4,120.0 V254.0 Z" fill="#257de0"><title>Grade 3 Math: 60</title></path><text x="305.4" y="111.0" class="val" text-anchor="middle">60</text><path d="M318.4,254.0 V131.5 Q318.4,127.5 322.4,127.5 H336.4 Q340.4,127.5 340.4,131.5 V254.0 Z" fill="url(#hatch)"><title>Grade 3 Reading: 55</title></path><text x="329.4" y="122.5" class="val" text-anchor="middle">55</text><text x="317.4" y="274.0" class="xlab" text-anchor="middle">Gr 3</text><path d="M372.0,254.0 V99.3 Q372.0,95.3 376.0,95.3 H390.0 Q394.0,95.3 394.0,99.3 V254.0 Z" fill="#257de0"><title>Grade 4 Math: 69</title></path><text x="383.0" y="90.3" class="val" text-anchor="middle">69</text><path d="M396.0,254.0 V99.3 Q396.0,95.3 400.0,95.3 H414.0 Q418.0,95.3 418.0,99.3 V254.0 Z" fill="url(#hatch)"><title>Grade 4 Reading: 69</title></path><text x="407.0" y="90.3" class="val" text-anchor="middle">69</text><text x="395.0" y="274.0" class="xlab" text-anchor="middle">Gr 4</text><path d="M449.6,254.0 V110.8 Q449.6,106.8 453.6,106.8 H467.6 Q471.6,106.8 471.6,110.8 V254.0 Z" fill="#257de0"><title>Grade 5 Math: 64</title></path><text x="460.6" y="101.8" class="val" text-anchor="middle">64</text><text x="484.6" y="248.0" class="na" text-anchor="middle">n/a</text><text x="472.6" y="274.0" class="xlab" text-anchor="middle">Gr 5</text><path d="M527.1,254.0 V117.7 Q527.1,113.7 531.1,113.7 H545.1 Q549.1,113.7 549.1,117.7 V254.0 Z" fill="#257de0"><title>Grade 6 Math: 61</title></path><text x="538.1" y="108.7" class="val" text-anchor="middle">61</text><path d="M551.1,254.0 V140.7 Q551.1,136.7 555.1,136.7 H569.1 Q573.1,136.7 573.1,140.7 V254.0 Z" fill="url(#hatch)"><title>Grade 6 Reading: 51</title></path><text x="562.1" y="131.7" class="val" text-anchor="middle">51</text><text x="550.1" y="274.0" class="xlab" text-anchor="middle">Gr 6</text><path d="M604.7,254.0 V69.4 Q604.7,65.4 608.7,65.4 H622.7 Q626.7,65.4 626.7,69.4 V254.0 Z" fill="#257de0"><title>Grade 7 Math: 82</title></path><text x="615.7" y="60.4" class="val" text-anchor="middle">82</text><path d="M628.7,254.0 V108.5 Q628.7,104.5 632.7,104.5 H646.7 Q650.7,104.5 650.7,108.5 V254.0 Z" fill="url(#hatch)"><title>Grade 7 Reading: 65</title></path><text x="639.7" y="99.5" class="val" text-anchor="middle">65</text><text x="627.7" y="274.0" class="xlab" text-anchor="middle">Gr 7</text><path d="M682.2,254.0 V108.5 Q682.2,104.5 686.2,104.5 H700.2 Q704.2,104.5 704.2,108.5 V254.0 Z" fill="#257de0"><title>Grade 8 Math: 65</title></path><text x="693.2" y="99.5" class="val" text-anchor="middle">65</text><path d="M706.2,254.0 V152.2 Q706.2,148.2 710.2,148.2 H724.2 Q728.2,148.2 728.2,152.2 V254.0 Z" fill="url(#hatch)"><title>Grade 8 Reading: 46</title></path><text x="717.2" y="143.2" class="val" text-anchor="middle">46</text><text x="705.2" y="274.0" class="xlab" text-anchor="middle">Gr 8</text></svg><p class=fnote>Grade 5: technical difficulties during testing mean these scores may not be accurate. All grades will retest in January 2027.</p></figure>
+</section>
+
+<section id="findings" class="pb">
+ <h2>What we found</h2>
+ <div class="find">
+  <div class="card"><div class="n">FINDING 1</div><h4>Most students are at or above the national average</h4><p>75% of students are at or above the 50th percentile in math and 67% in reading. The strongest results are Grade 2 in both subjects (medians at the 87th and 84th percentiles), Kindergarten math (83rd) and Grade 7 math (82nd).</p></div>
+  <div class="card"><div class="n">FINDING 2</div><h4>Reading is the school-wide priority</h4><p>Reading trails math in six of the eight grades that have both scores, most of all in Kindergarten and Grades 7 and 8, and 12 students are below the 25th percentile in reading compared with 7 in math. Kindergarten reading sits at the 48th percentile, with 6 of 22 children below the 25th.</p></div>
+  <div class="card"><div class="n">FINDING 3</div><h4>Math needs attention in Grades 4 to 6</h4><p>4 of 9 Grade 4 students and 5 of 17 Grade 5 students are below the national average in math. In Grade 6, 9 of 20 are below the national average and 4 are below the 25th percentile.</p></div>
+  <div class="card"><div class="n">FINDING 4</div><h4>Some learning is lost over the summer</h4><p>30 of 68 returning students (44%) scored lower in math this fall than last spring, and 22 of 68 (32%) scored lower in reading (Grade 5 not included). Grade 1 reading went the other way: all 13 returning students rose. Summer packets are part of our plan to close this gap.</p></div>
+ </div>
+</section>
+
+<section id="goals">
+ <h2>Growth plan: our goals</h2>
+ <p class="lead">Goals 1 to 3 are the reading and math goals in the School Improvement Plan 2026 to 2029; this fall&rsquo;s results set their baselines. Goals 4 to 6 come from what this data showed. Each goal is checked after the winter and spring tests.</p>
+ <table class="goal">
+  <thead><tr><th>Goal</th><th>What we measure</th><th>Fall 2026 baseline</th><th>Spring 2027</th><th>Spring 2028</th><th>Spring 2029</th></tr></thead>
+  <tbody>
+   <tr><td>1. Reading</td><td>Students in K to 8 at or above the 50th percentile in MAP Reading <span class="tag">SIP</span></td><td>67% (78 of 117)</td><td>75%</td><td>82%</td><td>90%</td></tr>
+   <tr><td>2. Math</td><td>Students in K to 8 at or above the 50th percentile in MAP Math <span class="tag">SIP</span></td><td>75% (100 of 133)</td><td>78%</td><td>82%</td><td>85%</td></tr>
+   <tr><td>3. Early reading</td><td>Students in K to 3 at or above the 50th percentile in MAP Reading <span class="tag">SIP</span></td><td>69% (52 of 75)</td><td>75%</td><td>83%</td><td>90%</td></tr>
+   <tr><td>4. Students far behind</td><td>Number of students below the 25th percentile</td><td>Reading 12, math 7</td><td>Reading 6, math 3</td><td>Reading 4, math 2</td><td>Reading 3, math 2</td></tr>
+   <tr><td>5. Summer loss</td><td>Returning students who score lower in fall than the spring before (measured each fall)</td><td>Math 44%, reading 32%</td><td>Fall 2027: under 30%</td><td>Fall 2028: under 25%</td><td>Fall 2029: under 20%</td></tr>
+   <tr><td>6. Growth</td><td>Students who meet or exceed their NWEA fall-to-spring growth projection</td><td>First measure: Spring 2027</td><td>60%</td><td>65%</td><td>70%</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="actions" class="pb">
+ <h2>Growth plan: our actions</h2>
+ <p class="lead">Each action is tied to the goals it serves and to a person who leads it.</p>
+ <table>
+  <thead><tr><th>Action</th><th>Who leads</th><th>When</th><th>Goals</th></tr></thead>
+  <tbody>
+   <tr><td><b>Student improvement plans.</b> At the November 2026 MAP professional development, every teacher wrote an improvement plan for the students in their class who are below average. Plans are reviewed and updated after each test.</td><td>Teachers, Principal</td><td>November 2026 (done); reviewed after each test</td><td>1, 2, 6</td></tr>
+   <tr><td><b>Early reading groups, K to 2.</b> Daily small-group practice in letter sounds, rhyming, blending and phonics, plus daily read alouds with talk about the story. Kindergarten&rsquo;s reading support group starts first.</td><td>K to 2 teachers, Student Support Specialist</td><td>From December 2026</td><td>1, 3, 6</td></tr>
+   <tr><td><b>School reading competition, K to 8.</b> Students practice reading aloud with fluency and expression, loud and clear, using a review packet and passages on the competition website. Practice starts before winter break, in-class rounds in January choose each class&rsquo;s readers, and the school competition is held on Wednesday, February 3, 2027, in six divisions: Kindergarten, Grade 1, Grade 2, Grades 3 and 4, Grades 5 and 6, and Grades 7 and 8.</td><td>Principal, classroom teachers</td><td>December 2026 to February 3, 2027</td><td>1, 3</td></tr>
+   <tr><td><b>Reading intervention, Grades 3 to 8.</b> Small-group reading for students below the 25th percentile, with Title I services for students below grade level.</td><td>Student Support Specialist, Title I services</td><td>From January 2027</td><td>1, 4</td></tr>
+   <tr><td><b>Tutoring club.</b> A weekly tutoring club where students get extra help in reading and math.</td><td>Teachers</td><td>Once a week</td><td>1, 2, 4</td></tr>
+   <tr><td><b>Reading buddies.</b> Middle school students read with elementary students, helping them practice reading aloud and talk about books.</td><td>Classroom teachers</td><td>Ongoing</td><td>1, 3</td></tr>
+   <tr><td><b>Skill groups, Grades 3 to 8.</b> Students practice the MAP goal areas where they scored lowest, in class and on IXL.</td><td>Classroom teachers</td><td>Weekly, from January 2027</td><td>1, 2, 6</td></tr>
+   <tr><td><b>Math focus, Grades 4 to 6.</b> Daily fluency practice and enVision practice in the units where students scored lowest; math fact fluency in Grade 1.</td><td>Math teachers</td><td>From January 2027</td><td>2, 4</td></tr>
+   <tr><td><b>Summer learning.</b> Reading and math summer packets for every returning student, with Grades 3 and 4 as the priority.</td><td>Classroom teachers</td><td>June 2027</td><td>5</td></tr>
+   <tr><td><b>Families as partners.</b> Family reports after every test, conferences for families of students in support groups, and daily reading at home.</td><td>Teachers, school office</td><td>After each test</td><td>1, 3</td></tr>
+   <tr><td><b>Data meetings.</b> Grade-level meetings within two weeks of each test to update groups and plans; a school-wide summary shared with staff and the Board.</td><td>Principal</td><td>After each test</td><td>All</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="timeline" class="pb">
+ <h2>Timeline</h2>
+ <div class="steps">
+  <div class="step done"><div class="when">Fall 2026 &middot; done</div><b>Test and analyze</b><br>Fall MAP tests given; class analyses written for every grade; this school-wide summary sets the baselines.</div>
+  <div class="step done"><div class="when">November 2026 &middot; done</div><b>Teacher plans</b><br>MAP professional development: teachers learned to read the reports and wrote improvement plans for students below average.</div>
+  <div class="step"><div class="when">December 2026</div><b>Start support</b><br>K to 2 reading groups begin. Reading competition practice starts.</div>
+  <div class="step"><div class="when">Winter 2027</div><b>First checkpoint</b><br>All grades retest in January; small-group reading intervention begins; in-class reading competition rounds; school reading competition on February 3; data meetings; groups and plans updated.</div>
+  <div class="step"><div class="when">Spring 2027</div><b>Measure Year 1</b><br>Students take the spring MAP test. We check progress on our goals and share results with staff, families and the Board. Summer packets go home.</div>
+  <div class="step"><div class="when">Fall 2027 to Spring 2029</div><b>Repeat and raise</b><br>Summer loss measured each fall; the same cycle each year toward the 2029 targets.</div>
+ </div>
+</section>
+
+
+
+<section id="table">
+ <h2>Data table</h2>
+ <p class="lead">Every number on this page comes from the Fall 2026 NWEA MAP Growth results.</p>
+ <table class="data"><thead><tr><th>Grade</th><th>Subject</th><th>Students</th><th>Median percentile</th><th>At or above 50th</th><th>Below 25th</th></tr></thead><tbody><tr><td>Kindergarten</td><td>Math</td><td>22</td><td>83</td><td>17 (77%)</td><td>0</td></tr><tr><td>Kindergarten</td><td>Reading</td><td>22</td><td>48</td><td>11 (50%)</td><td>6</td></tr><tr><td>Grade 1</td><td>Math</td><td>18</td><td>76</td><td>13 (72%)</td><td>1</td></tr><tr><td>Grade 1</td><td>Reading</td><td>18</td><td>79</td><td>14 (78%)</td><td>0</td></tr><tr><td>Grade 2</td><td>Math</td><td>20</td><td>87</td><td>19 (95%)</td><td>0</td></tr><tr><td>Grade 2</td><td>Reading</td><td>20</td><td>84</td><td>18 (90%)</td><td>2</td></tr><tr><td>Grade 3</td><td>Math</td><td>15</td><td>60</td><td>13 (87%)</td><td>0</td></tr><tr><td>Grade 3</td><td>Reading</td><td>15</td><td>55</td><td>9 (60%)</td><td>0</td></tr><tr><td>Grade 4</td><td>Math</td><td>9</td><td>69</td><td>5 (56%)</td><td>1</td></tr><tr><td>Grade 4</td><td>Reading</td><td>9</td><td>69</td><td>7 (78%)</td><td>0</td></tr><tr><td>Grade 5</td><td>Math</td><td>17</td><td>64</td><td>12 (71%)</td><td>1</td></tr><tr><td>Grade 5</td><td>Reading</td><td colspan="4" class="muted">Technical difficulties during testing; all grades will retest in January 2027</td></tr><tr><td>Grade 6</td><td>Math</td><td>20</td><td>61</td><td>11 (55%)</td><td>4</td></tr><tr><td>Grade 6</td><td>Reading</td><td>20</td><td>51</td><td>10 (50%)</td><td>4</td></tr><tr><td>Grade 7</td><td>Math</td><td>9</td><td>82</td><td>7 (78%)</td><td>0</td></tr><tr><td>Grade 7</td><td>Reading</td><td>10</td><td>65</td><td>8 (80%)</td><td>0</td></tr><tr><td>Grade 8</td><td>Math</td><td>3</td><td>65</td><td>3 (100%)</td><td>0</td></tr><tr><td>Grade 8</td><td>Reading</td><td>3</td><td>46</td><td>1 (33%)</td><td>0</td></tr></tbody></table>
+</section>
+</main>
+<footer>Woodbridge Islamic School &middot; MAP Growth Results and Growth Plan &middot; Fall 2026 baseline, goals through Spring 2029</footer>
+</body>
+</html>
